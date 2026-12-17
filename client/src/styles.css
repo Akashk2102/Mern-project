@@ -889,6 +889,16 @@ a {
   font-size: 0.67rem;
 }
 
+@media (max-width: 1280px) {
+  .filters-panel {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .search-field {
+    grid-column: span 2;
+  }
+}
+
 @media (max-width: 1120px) {
   .metrics-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -907,13 +917,6 @@ a {
     position: static;
   }
 
-  .filters-panel {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .search-field {
-    grid-column: span 2;
-  }
 }
 
 @media (max-width: 640px) {
