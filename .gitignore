@@ -1,0 +1,15 @@
+# Dependencies
+node_modules
+dist
+
+# Environment variables
+.env
+.env.local
+
+# Test and coverage outputs
+coverage
+test-results
+playwright-report
+
+# .code0 directory
+.code0
