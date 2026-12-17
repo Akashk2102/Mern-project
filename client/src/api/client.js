@@ -1,6 +1,19 @@
 const configuredApiUrl = import.meta.env.VITE_API_URL?.trim();
 export const API_BASE_URL = (configuredApiUrl || "/api").replace(/\/+$/, "");
 
+export function getHealthUrl(apiBaseUrl = API_BASE_URL) {
+  try {
+    const apiUrl = new URL(apiBaseUrl);
+    if (apiUrl.protocol === "http:" || apiUrl.protocol === "https:") {
+      return `${apiUrl.origin}/health`;
+    }
+  } catch {
+    return "/health";
+  }
+
+  return "/health";
+}
+
 export class ApiError extends Error {
   constructor({ code, message, details, status }) {
     super(message);
@@ -56,7 +69,7 @@ export async function request(path, options = {}) {
 export async function checkHealth() {
   let response;
   try {
-    response = await fetch("/health");
+    response = await fetch(getHealthUrl());
   } catch {
     throw new ApiError({
       code: "NETWORK_ERROR",

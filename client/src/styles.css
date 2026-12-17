@@ -531,9 +531,35 @@ a {
 
 .ticket-table {
   width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
   text-align: left;
   white-space: nowrap;
+}
+
+.ticket-table th:nth-child(1),
+.ticket-table td:nth-child(1) {
+  width: 37%;
+}
+
+.ticket-table th:nth-child(2),
+.ticket-table td:nth-child(2) {
+  width: 20%;
+}
+
+.ticket-table th:nth-child(3),
+.ticket-table td:nth-child(3) {
+  width: 12%;
+}
+
+.ticket-table th:nth-child(4),
+.ticket-table td:nth-child(4) {
+  width: 14%;
+}
+
+.ticket-table th:nth-child(5),
+.ticket-table td:nth-child(5) {
+  width: 17%;
 }
 
 .ticket-table th {
@@ -572,7 +598,8 @@ a {
 
 .ticket-link {
   display: flex;
-  max-width: 250px;
+  width: 100%;
+  min-width: 0;
   align-items: flex-start;
   gap: 8px;
   padding: 0;
@@ -588,8 +615,17 @@ a {
   display: block;
 }
 
+.ticket-link > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+}
+
 .ticket-link strong,
 .ticket-table td > strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   color: #e4eaf1;
   font-size: 0.72rem;
   font-weight: 600;
@@ -597,8 +633,9 @@ a {
 
 .ticket-link small,
 .ticket-table td > small {
-  max-width: 190px;
   overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   margin-top: 4px;
   color: #8290a0;
   text-overflow: ellipsis;

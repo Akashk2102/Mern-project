@@ -197,6 +197,39 @@ test("returns 404 for a valid but missing ticket id", async () => {
   assert.equal(response.body.error.code, "NOT_FOUND");
 });
 
+test("returns 404 when updating or deleting a valid but missing ticket id", async () => {
+  const missingId = new mongoose.Types.ObjectId().toString();
+
+  const updateResponse = await request(app)
+    .patch(`/api/tickets/${missingId}`)
+    .send({ version: 1, status: "investigating" })
+    .expect(404);
+  assert.equal(updateResponse.body.error.code, "NOT_FOUND");
+
+  const deleteResponse = await request(app)
+    .delete(`/api/tickets/${missingId}`)
+    .expect(404);
+  assert.equal(deleteResponse.body.error.code, "NOT_FOUND");
+});
+
+test("rejects updates that collide with another active ticket", async () => {
+  const original = await request(app)
+    .post("/api/tickets")
+    .send(ticketPayload({ title: "Checkout latency", service: "checkout" }))
+    .expect(201);
+  await request(app)
+    .post("/api/tickets")
+    .send(ticketPayload({ title: "Payment timeout", service: "payments" }))
+    .expect(201);
+
+  const collision = await request(app)
+    .patch(`/api/tickets/${original.body.data._id}`)
+    .send({ version: 1, title: "Payment timeout", service: "payments" })
+    .expect(409);
+
+  assert.equal(collision.body.error.code, "DUPLICATE_ACTIVE_TICKET");
+});
+
 test("reports the database as disconnected and fails ticket requests immediately", async () => {
   const connectedHealth = await request(app).get("/health").expect(200);
   assert.deepEqual(connectedHealth.body, {
